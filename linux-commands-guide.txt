@@ -1,0 +1,359 @@
+# Linux Commands Complete Guide
+
+## Table of Contents
+1. Navigation & File Management
+2. Viewing & Editing Content
+3. Searching & Filtering
+4. Permissions & Ownership
+5. Users & Sudo
+6. Processes & System Info
+7. Networking & Downloads
+8. Archives & Packages
+9. Help & History
+10. Developer Workflow (Git, Node, Python)
+
+---
+
+## 1. Navigation & File Management
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `pwd` | Print working directory (show current path) | `pwd` |
+| `ls` | List files and folders | `ls` |
+| `ls -l` | List with details (permissions, owner, size, date) | `ls -l` |
+| `ls -a` | List all files including hidden (starts with .) | `ls -a` |
+| `ls -la` | Combined: detailed list with hidden files | `ls -la` |
+| `cd dir` | Change directory to dir | `cd /home/user` |
+| `cd ..` | Go up one directory level | `cd ..` |
+| `cd ~` | Go to home directory | `cd ~` |
+| `cd /` | Go to root directory | `cd /` |
+| `mkdir dir` | Create new directory | `mkdir my_folder` |
+| `mkdir -p a/b/c` | Create nested directories | `mkdir -p projects/app/src` |
+| `rmdir dir` | Remove empty directory | `rmdir my_folder` |
+| `rm file` | Delete file (permanent, no trash) | `rm old_file.txt` |
+| `rm -r dir` | Delete directory and contents recursively | `rm -r my_folder` |
+| `rm -f file` | Force delete without confirmation | `rm -f temp.log` |
+| `cp src dest` | Copy file | `cp file.txt file_copy.txt` |
+| `cp -r src dest` | Copy directory recursively | `cp -r folder1 folder2` |
+| `mv src dest` | Move or rename file/directory | `mv old_name.txt new_name.txt` |
+| `touch file` | Create empty file or update timestamp | `touch newfile.txt` |
+| `stat file` | Show detailed file information (size, permissions, timestamps) | `stat file.txt` |
+
+---
+
+## 2. Viewing & Editing Content
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `cat file` | Display entire file content | `cat script.sh` |
+| `cat file1 file2` | Display multiple files | `cat file1.txt file2.txt` |
+| `less file` | View file page by page (q to quit) | `less large_file.log` |
+| `more file` | View file page by page (older than less) | `more data.txt` |
+| `head file` | Show first 10 lines | `head log.txt` |
+| `head -n 20 file` | Show first N lines | `head -n 20 log.txt` |
+| `tail file` | Show last 10 lines | `tail log.txt` |
+| `tail -n 20 file` | Show last N lines | `tail -n 20 log.txt` |
+| `tail -f file` | Follow file (live log viewing) | `tail -f server.log` |
+| `nano file` | Simple terminal text editor | `nano config.txt` |
+| `vim file` | Advanced text editor (vi improved) | `vim script.py` |
+| `gedit file` | GUI text editor (if available) | `gedit document.txt` |
+| `echo text` | Print text to terminal or redirect to file | `echo "Hello" > file.txt` |
+| `echo text >> file` | Append text to file | `echo "New line" >> file.txt` |
+
+---
+
+## 3. Searching & Filtering
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `grep pattern file` | Search for pattern in file | `grep "error" log.txt` |
+| `grep -i pattern file` | Case-insensitive search | `grep -i "ERROR" log.txt` |
+| `grep -r pattern dir` | Search recursively in directory | `grep -r "TODO" src/` |
+| `grep -n pattern file` | Show line numbers | `grep -n "function" app.js` |
+| `grep -c pattern file` | Count matching lines | `grep -c "error" log.txt` |
+| `find path -name "*.txt"` | Find files by name pattern | `find . -name "*.log"` |
+| `find path -type f -name "*"` | Find all files in path | `find /home -type f -name "*" |
+| `find path -type d -name "*"` | Find all directories | `find . -type d -name "node_modules"` |
+| `find path -size +10M` | Find files larger than 10MB | `find . -size +10M` |
+| `locate filename` | Fast filename search (uses database) | `locate python3` |
+| `sort file` | Sort lines alphabetically | `sort names.txt` |
+| `sort -n file` | Sort numerically | `sort -n numbers.txt` |
+| `sort -r file` | Sort in reverse order | `sort -r names.txt` |
+| `uniq file` | Remove duplicate consecutive lines | `uniq sorted_list.txt` |
+| `wc -l file` | Count lines in file | `wc -l script.sh` |
+| `wc -w file` | Count words in file | `wc -w document.txt` |
+| `wc -c file` | Count bytes in file | `wc -c data.bin` |
+
+---
+
+## 4. Permissions & Ownership
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `chmod 755 file` | Change permissions (rwx for owner, rx for group/others) | `chmod 755 script.sh` |
+| `chmod 644 file` | Change permissions (rw for owner, r for group/others) | `chmod 644 config.txt` |
+| `chmod +x file` | Make file executable | `chmod +x build.sh` |
+| `chmod -x file` | Remove executable permission | `chmod -x old_script.sh` |
+| `chmod u+rw file` | Add read/write for owner (user) | `chmod u+rw file.txt` |
+| `chmod g+r file` | Add read for group | `chmod g+r document.txt` |
+| `chmod o-r file` | Remove read for others | `chmod o-r secret.txt` |
+| `chown user file` | Change file owner | `chown john file.txt` |
+| `chown user:group file` | Change owner and group | `chown john:devs file.txt` |
+| `chown -R user:group dir` | Recursively change ownership | `chown -R john:devs folder/` |
+| `ls -l file` | View current permissions | `ls -l script.sh` |
+
+**Permission Guide:** `rwxrwxrwx` = owner/group/others read(4) write(2) execute(1)
+- `755` = 7(rwx) 5(r-x) 5(r-x)
+- `644` = 6(rw-) 4(r--) 4(r--)
+
+---
+
+## 5. Users & Sudo
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `whoami` | Show current logged-in username | `whoami` |
+| `id` | Show user ID (UID) and group ID (GID) | `id` |
+| `id username` | Show info for specific user | `id john` |
+| `sudo command` | Run command as superuser (admin) | `sudo apt update` |
+| `sudo -i` | Open root shell (interactive) | `sudo -i` |
+| `su user` | Switch to another user | `su john` |
+| `su -` | Switch to root user | `su -` |
+| `exit` | Exit current user/shell | `exit` |
+| `passwd` | Change current user password | `passwd` |
+| `sudo passwd user` | Change another user's password | `sudo passwd john` |
+| `useradd user` | Create new user (needs sudo) | `sudo useradd newuser` |
+| `userdel user` | Delete user (needs sudo) | `sudo userdel olduser` |
+| `usermod -aG group user` | Add user to group | `sudo usermod -aG sudo john` |
+| `groups` | Show groups current user belongs to | `groups` |
+| `groups user` | Show groups for specific user | `groups john` |
+
+---
+
+## 6. Processes & System Info
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `ps` | List current shell processes | `ps` |
+| `ps aux` | List all running processes with details | `ps aux` |
+| `ps aux \| grep node` | Find specific process | `ps aux \| grep node` |
+| `top` | Interactive process monitor (realtime CPU/memory) | `top` |
+| `htop` | Improved top (if installed) | `htop` |
+| `kill PID` | Terminate process by ID (SIGTERM) | `kill 1234` |
+| `kill -9 PID` | Force kill process (SIGKILL) | `kill -9 1234` |
+| `pkill name` | Kill processes by name | `pkill node` |
+| `jobs` | List background jobs in current shell | `jobs` |
+| `fg job_id` | Bring background job to foreground | `fg %1` |
+| `bg job_id` | Resume suspended job in background | `bg %1` |
+| `Ctrl+Z` | Suspend current process | Press during running command |
+| `uname -a` | Show kernel and system info | `uname -a` |
+| `uname -r` | Show kernel release version | `uname -r` |
+| `uptime` | How long system running, load average | `uptime` |
+| `hostname` | Show system hostname | `hostname` |
+| `hostnamectl set-hostname newname` | Change hostname (needs sudo) | `sudo hostnamectl set-hostname mypc` |
+| `df -h` | Disk usage by filesystem (human readable) | `df -h` |
+| `du -sh dir` | Size of directory | `du -sh /home/user` |
+| `free -h` | Memory usage (human readable) | `free -h` |
+| `lscpu` | CPU information | `lscpu` |
+| `lsblk` | Block devices (disks/partitions) | `lsblk` |
+| `date` | Show current date and time | `date` |
+| `cal` | Show calendar | `cal` |
+
+---
+
+## 7. Networking & Downloads
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `hostname` | Show system hostname | `hostname` |
+| `ifconfig` | Show network interfaces (may need sudo) | `ifconfig` |
+| `ip a` | Show IP addresses (modern replacement) | `ip a` |
+| `ip addr show` | Detailed IP configuration | `ip addr show` |
+| `ping host` | Test connectivity (Ctrl+C to stop) | `ping google.com` |
+| `ping -c 5 host` | Send N ping packets | `ping -c 5 google.com` |
+| `traceroute host` | Show network path to host | `traceroute google.com` |
+| `netstat` | Network statistics (deprecated, use ss) | `netstat` |
+| `ss -tuln` | Active connections (modern tool) | `ss -tuln` |
+| `nslookup domain` | DNS lookup | `nslookup google.com` |
+| `dig domain` | Detailed DNS lookup | `dig google.com` |
+| `curl URL` | Fetch URL content | `curl https://api.example.com` |
+| `curl -I URL` | Fetch headers only | `curl -I https://example.com` |
+| `curl -X POST URL` | POST request | `curl -X POST https://api.example.com` |
+| `wget URL` | Download file from URL | `wget https://example.com/file.zip` |
+| `wget -r URL` | Recursive download | `wget -r https://example.com` |
+| `ssh user@host` | Remote login (secure shell) | `ssh john@192.168.1.5` |
+| `ssh -p port user@host` | SSH with custom port | `ssh -p 2222 john@example.com` |
+| `scp file user@host:/path` | Secure copy to remote | `scp app.js john@example.com:/home/john/` |
+| `scp user@host:/path file` | Secure copy from remote | `scp john@example.com:/home/john/file.txt .` |
+| `sftp user@host` | Secure file transfer protocol | `sftp john@example.com` |
+| `whois domain` | Domain registration info | `whois google.com` |
+
+---
+
+## 8. Archives & Packages
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `tar -cvf file.tar dir` | Create tar archive | `tar -cvf backup.tar /home/user` |
+| `tar -xvf file.tar` | Extract tar archive | `tar -xvf backup.tar` |
+| `tar -czvf file.tar.gz dir` | Create compressed tar.gz | `tar -czvf backup.tar.gz /home/user` |
+| `tar -xzvf file.tar.gz` | Extract tar.gz | `tar -xzvf backup.tar.gz` |
+| `tar -tvf file.tar` | List tar contents without extracting | `tar -tvf backup.tar` |
+| `zip -r file.zip dir` | Create zip archive | `zip -r archive.zip folder/` |
+| `unzip file.zip` | Extract zip archive | `unzip archive.zip` |
+| `unzip -l file.zip` | List zip contents | `unzip -l archive.zip` |
+| `gzip file` | Compress file (creates .gz) | `gzip largefile.txt` |
+| `gunzip file.gz` | Decompress gz file | `gunzip largefile.txt.gz` |
+| `apt update` | Refresh package lists (Debian/Ubuntu) | `sudo apt update` |
+| `apt upgrade` | Upgrade installed packages | `sudo apt upgrade` |
+| `apt install pkg` | Install package | `sudo apt install nodejs` |
+| `apt remove pkg` | Remove package | `sudo apt remove nodejs` |
+| `apt search pkg` | Search for package | `apt search python3` |
+| `apt list --installed` | List installed packages | `apt list --installed` |
+| `dpkg -l` | List all installed packages (detailed) | `dpkg -l` |
+| `dpkg -i file.deb` | Install .deb file | `sudo dpkg -i application.deb` |
+
+---
+
+## 9. Help & History
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `man command` | Manual page for command (q to quit) | `man ls` |
+| `man -k keyword` | Search manual pages | `man -k grep` |
+| `command --help` | Quick help for command | `ls --help` |
+| `command -h` | Short help (varies by command) | `grep -h` |
+| `history` | Show command history | `history` |
+| `history \| grep search` | Search command history | `history \| grep "npm"` |
+| `!n` | Execute command number N from history | `!42` |
+| `!!` | Execute last command | `!!` |
+| `!search` | Execute last command starting with search | `!npm` |
+| `Ctrl+R` | Reverse search in history | Press during shell |
+| `clear` | Clear terminal screen | `clear` |
+| `reset` | Reset terminal state | `reset` |
+| `alias name="cmd"` | Create command alias | `alias ll="ls -la"` |
+| `alias` | List all aliases | `alias` |
+| `unalias name` | Remove alias | `unalias ll` |
+
+---
+
+## 10. Developer Workflow (Git, Node, Python)
+
+### Git Commands
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `git init` | Initialize git repository | `git init` |
+| `git clone url` | Clone remote repository | `git clone https://github.com/user/repo.git` |
+| `git status` | Show working directory status | `git status` |
+| `git add file` | Stage file for commit | `git add app.js` |
+| `git add .` | Stage all changes | `git add .` |
+| `git commit -m "msg"` | Commit with message | `git commit -m "Add login feature"` |
+| `git push` | Push commits to remote | `git push` |
+| `git pull` | Pull updates from remote | `git pull` |
+| `git branch` | List branches | `git branch` |
+| `git branch newbranch` | Create new branch | `git branch feature/login` |
+| `git checkout branch` | Switch to branch | `git checkout feature/login` |
+| `git checkout -b branch` | Create and switch to new branch | `git checkout -b feature/auth` |
+| `git merge branch` | Merge branch into current | `git merge feature/login` |
+| `git log` | Show commit history | `git log` |
+| `git diff` | Show uncommitted changes | `git diff` |
+| `git reset file` | Unstage file | `git reset app.js` |
+
+### Node.js / npm
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `node --version` | Check Node.js version | `node --version` |
+| `npm --version` | Check npm version | `npm --version` |
+| `npm init` | Create package.json | `npm init -y` |
+| `npm install pkg` | Install package locally | `npm install express` |
+| `npm install -g pkg` | Install package globally | `npm install -g nodemon` |
+| `npm install --save-dev pkg` | Install dev dependency | `npm install --save-dev eslint` |
+| `npm uninstall pkg` | Remove package | `npm uninstall express` |
+| `npm list` | List installed packages | `npm list` |
+| `npm update` | Update packages | `npm update` |
+| `npm start` | Run start script from package.json | `npm start` |
+| `npm run script` | Run custom script | `npm run build` |
+| `npm cache clean --force` | Clear npm cache | `npm cache clean --force` |
+
+### Python
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `python3 --version` | Check Python version | `python3 --version` |
+| `python3 script.py` | Run Python script | `python3 app.py` |
+| `python3 -m venv env` | Create virtual environment | `python3 -m venv myenv` |
+| `source env/bin/activate` | Activate virtual environment (Linux/Mac) | `source venv/bin/activate` |
+| `env\Scripts\activate` | Activate virtual environment (Windows) | `env\Scripts\activate` |
+| `deactivate` | Deactivate virtual environment | `deactivate` |
+| `pip install pkg` | Install Python package | `pip install flask` |
+| `pip list` | List installed packages | `pip list` |
+| `pip freeze > requirements.txt` | Export dependencies | `pip freeze > requirements.txt` |
+| `pip install -r requirements.txt` | Install from requirements | `pip install -r requirements.txt` |
+
+---
+
+## Quick Tips & Shortcuts
+
+- **Tab completion:** Press Tab to auto-complete commands and filenames
+- **Up/Down arrows:** Navigate command history
+- **Ctrl+C:** Interrupt running command
+- **Ctrl+Z:** Suspend current process
+- **Ctrl+A:** Move to start of line
+- **Ctrl+E:** Move to end of line
+- **Ctrl+L:** Clear screen (like `clear`)
+- **Ctrl+R:** Search command history
+- **Ctrl+D:** Exit shell/logout
+- **\|** (pipe): Send output of one command to another: `ls -l | grep ".js"`
+- **>** (redirect): Write output to file: `echo "text" > file.txt`
+- **>>** (append): Append to file: `echo "more" >> file.txt`
+- **&** (background): Run command in background: `long_process &`
+- **;** (separator): Run multiple commands: `command1; command2`
+- **&&** (logical AND): Run next only if previous succeeds: `cd dir && npm install`
+
+---
+
+## Common Developer Workflows
+
+### Starting a Node.js Project
+```bash
+mkdir my-app
+cd my-app
+npm init -y
+npm install express
+nano server.js
+npm start
+```
+
+### Starting a Python Project
+```bash
+mkdir my-project
+cd my-project
+python3 -m venv venv
+source venv/bin/activate
+pip install flask
+nano app.py
+python3 app.py
+```
+
+### Cloning & Setting Up a GitHub Project
+```bash
+git clone https://github.com/user/repo.git
+cd repo
+npm install  # or pip install -r requirements.txt
+npm start    # or python3 app.py
+```
+
+### Searching Logs for Errors
+```bash
+tail -f server.log                    # Watch logs live
+grep "error" server.log               # Find error lines
+grep -c "error" server.log            # Count errors
+grep -n "error" server.log            # Show line numbers
+```
+
+---
+
+**Last Updated:** December 2025  
+**For more help:** Use `man command` or `command --help` in terminal
